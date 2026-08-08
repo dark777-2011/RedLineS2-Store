@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDLINE S2 CFW Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+body {
+  font-family: "Cairo", sans-serif;
+  background: radial-gradient(circle at top, #3a3a3a 0%, #181818 45%, #080808 100%);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
+  color: #f5f5f5;
+}
+ 
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+     radial-gradient(circle at 20% 20%, rgba(71,85,105,0.10), transparent 45%),
+  radial-gradient(circle at 80% 30%, rgba(30,64,175,0.18), transparent 50%),
+  radial-gradient(circle at 50% 80%, rgba(23,58,102,0.16), transparent 55%);
+  filter: blur(120px);
+  pointer-events:none;
+}
+
+    /* كروت المنتجات باللون السكني الميتاليك والمحدد بالأزرق النيون الخفيف */
+.cyber-card {
+  background: rgba(30,41,59,0.22);
+  border: 1px solid rgba(71,85,105,0.30);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.cyber-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(59,130,246,0.35);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.7),
+    0 0 40px rgba(30,64,175,0.18),
+    inset 0 0 20px rgba(148,163,184,0.06);
+}
+
+    /* سكرول بار متناسق وفخم */
+    ::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30,64,175,0.65);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e40af;
+}
+
+    @keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* نافذة كود التسليم */
+.delivery-code-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(14px);
+  padding: 20px;
+  animation: deliveryFadeIn 0.35s ease;
+}
+
+.delivery-code-box {
+  width: min(520px, 95vw);
+  padding: 36px 30px;
+  border-radius: 28px;
+
+  background:
+    radial-gradient(circle at 50% 0%, rgba(37,99,235,0.20), transparent 55%),
+    rgba(15,23,42,0.96);
+
+  border: 1px solid rgba(59,130,246,0.35);
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,0.75),
+    0 0 80px rgba(30,64,175,0.15),
+    inset 0 0 40px rgba(59,130,246,0.04);
+
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  animation: deliveryScale 0.4s cubic-bezier(.16,1,.3,1);
+}
+
+.delivery-code-box::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(37,99,235,0.22);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.delivery-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(30,64,175,0.30),
+    rgba(71,85,105,0.15)
+  );
+
+  border: 1px solid rgba(96,165,250,0.25);
+
+  color: #60a5fa;
+  font-size: 30px;
+
+  box-shadow:
+    0 0 30px rgba(37,99,235,0.18),
+    inset 0 0 20px rgba(255,255,255,0.03);
+}
+
+.delivery-title {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.delivery-subtitle {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.delivery-code-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.delivery-code-value {
+  padding: 18px 15px;
+  border-radius: 17px;
+
+  background: rgba(2,6,23,0.75);
+  border: 1px solid rgba(59,130,246,0.30);
+
+  color: #60a5fa;
+
+  font-size: 27px;
+  font-weight: 1000;
+  letter-spacing: 5px;
+
+  text-shadow:
+    0 0 18px rgba(96,165,250,0.45);
+
+  box-shadow:
+    inset 0 0 25px rgba(30,64,175,0.08),
+    0 0 25px rgba(30,64,175,0.08);
+
+  margin-bottom: 25px;
+}
+
+.delivery-close {
+  width: 100%;
+  padding: 13px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    90deg,
+    #1e40af,
+    #64748b
+  );
+
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.delivery-close:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(30,64,175,0.25);
+}
+
+@keyframes deliveryFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deliveryScale {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+  </style>
+</head>
+<body class="min-h-screen text-slate-200 selection:bg-blue-900 selection:text-black overflow-x-hidden antialiased relative">
+
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] 
+bg-gradient-to-b from-blue-800/10 via-gray-400/5 to-transparent 
+blur-[150px] pointer-events-none z-0"></div>
+
+<div class="absolute bottom-0 right-10 w-[500px] h-[500px] 
+bg-gradient-to-br from-gray-300/10 to-white/5 
+blur-[180px] pointer-events-none z-0"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-black/60 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      
+      <nav class="flex items-center gap-3">
+
+  <button id="storeTab"
+class="px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 transition-all duration-300 text-sm font-bold text-white">
+🛒 Store
+</button>
+
+<button id="packagesTab"
+class="px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 transition-all duration-300 text-sm font-bold text-white">
+🏢 Businesses
+</button>
+
+</nav>
+      
+      <div class="flex items-center gap-4 relative z-10">
+        <div class="p-[1px] rounded-2xl bg-gradient-to-br from-blue-500/30 to-slate-700/30 shadow-2xl">
+          <div class="bg-slate-900 p-2 rounded-2xl border border-white/5">
+            <img src="img/logo.png" alt="FA" class="w-11 h-11 object-contain" onError="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-11 h-11 items-center justify-center font-black text-slate-200 bg-slate-950 rounded-xl text-lg tracking-wider">FA</div>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-blue-800 via-slate-100 to-slate-400">REDLINE S2 CFW <span class="text-slate-200">STORE</span></h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#10b981]"></span>
+<p class="text-xs font-medium text-slate-400">المتجر الرسمي لسيرفر ريدلاين سيتي الاحترافي</p>
+          </div>
+        </div>
+      </div>
+      
+      <button id="cartBtn" class="relative group px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 hover:border-white/20 transition-all duration-300 flex items-center gap-3 font-bold shadow-lg active:scale-95">
+        <span class="text-slate-300 group-hover:text-slate-200 text-sm transition-colors">🛒 السلة</span>
+        <span class="bg-blue-900 text-black text-xs px-2.5 py-0.5 rounded-md font-black min-w-[22px] text-center shadow-md shadow-white/10/20" id="cartCount">0</span>
+      </button>
+
+    </div>
+  </header>
+
+  <section class="max-w-7xl mx-auto px-6 mt-10 relative z-10">
+    <div class="bg-slate-900/60 rounded-2xl p-4 border border-white/5 flex flex-col lg:flex-row gap-4 items-center justify-between shadow-2xl backdrop-blur-md">
+      
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto flex-1">
+        <div class="relative flex-1 sm:max-w-sm">
+          <span class="absolute inset-y-0 right-4 flex items-center text-slate-500 pointer-events-none text-sm">🔍</span>
+          <input id="search" type="text" placeholder="ابحث عن خدمة مُميزة..." class="w-full pr-10 pl-5 py-3 rounded-xl bg-slate-950 border border-white/5 focus:border-white/20/50 focus:outline-none transition placeholder:text-slate-600 text-sm font-medium text-black" />
+        </div>
+        
+        <div class="relative">
+          <select id="category" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-950 border border-white/5 focus:border-white/20/50 focus:outline-none transition text-sm text-slate-400 font-medium cursor-pointer min-w-[200px] appearance-none">
+            <option value="all">كل الأقسام</option>
+            <option value="accounts">Respect One A</option>
+            <option value="fruits">Respect One B</option>
+            <option value="boats">Respect One C</option>
+            <option value="v4">Respect One G</option>
+            <option value="frote trade">Respect One E</option>
+            <option value="حسابات عشوائيه">Respect One F</option>
+            <option value="Development">Respect One J</option>
+          </select>
+          <span class="absolute inset-y-0 left-4 flex items-center text-slate-500 pointer-events-none text-[10px]">▼</span>
+        </div>
+      </div>
+      
+      <div class="flex gap-3 w-full lg:w-auto justify-end">
+        <div class="relative">
+          <select id="sort" class="px-5 py-3 rounded-xl bg-slate-950 border border-white/5 focus:border-white/20/50 focus:outline-none transition text-sm text-slate-400 font-medium cursor-pointer appearance-none min-w-[160px]">
+            <option value="popular">الأكثر شعبية 🔥</option>
+            <option value="price-asc">السعر: الأدنى أولاً</option>
+            <option value="price-desc">السعر: الأعلى أولاً</option>
+          </select>
+          <span class="absolute inset-y-0 left-4 flex items-center text-slate-500 pointer-events-none text-[10px]">▼</span>
+        </div>
+        
+        <button id="resetFilters" class="px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-black border border-white/5 text-sm font-semibold transition-all">إعادة تعيين</button>
+      </div>
+
+    </div>
+  </section>
+
+ <main class="max-w-7xl mx-auto px-6 mt-8 pb-32 relative z-10">
+  <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+</main>
+
+<aside id="cartDrawer" class="fixed inset-y-0 left-0 w-full sm:w-[440px] translate-x-[-100%] transition-all duration-300 z-50">
+
+  <div class="h-full bg-slate-950/95 border-r border-white/10 flex flex-col shadow-2xl backdrop-blur-2xl">
+
+    <!-- Header -->
+    <div class="p-6 border-b border-white/5 flex items-center justify-between">
+      <h3 class="text-lg font-black flex items-center gap-2 text-blue">
+        <span class="text-slate-200">🛒</span> سلة التسوق الخاصة بك
+      </h3>
+
+      <button id="closeCart" class="px-3 py-1.5 rounded-lg bg-blue-900/5 hover:bg-blue-900/10 text-xs font-bold text-slate-400 hover:text-black transition">
+        إغلاق ×
+      </button>
+    </div>
+
+    <!-- Items -->
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Footer -->
+    <div class="p-6 border-t border-white/5 bg-slate-900 space-y-5">
+
+      <!-- Discord ID -->
+      <div>
+        <label class="text-xs text-slate-400 mb-2 block">Discord ID</label>
+        <input id="discordId"
+  type="text"
+  placeholder="Discord ID (أرقام فقط)"
+  inputmode="numeric"
+  maxlength="20"
+  class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white focus:border-white/20 outline-none"
+  oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+/>
+      </div>
+
+      <!-- Total -->
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-400">إجمالي الحساب:</span>
+        <span id="cartTotal" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-slate-400">
+          0.00 $
+        </span>
+      </div>
+
+      <!-- Checkout -->
+     <button
+  id="checkoutBtn"
+  class="block text-center w-full py-4 rounded-xl 
+bg-gradient-to-r from-blue-800 to-slate-400 
+hover:from-gray-100 hover:to-white 
+transition-all duration-300 
+font-black text-black 
+shadow-lg shadow-white/20 
+active:scale-[0.98]"
+>
+  🚀 تأكيد الطلب
+</button>
+   
+  </aside>
+
+  <div id="productModal" class="fixed inset-0 hidden items-center justify-center z-50 p-4">
+    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md"></div>
+    <div class="relative w-full max-w-xl bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+      
+<div class="flex items-start justify-between gap-6">
+  <div class="flex-1 space-y-3">
+
+    <span id="mTag" 
+    class="inline-block px-3 py-1 rounded-lg 
+    bg-blue-900/10 
+    border border-white/20 
+    text-xs font-black text-slate-200">
+    </span>
+
+    <h3 id="mTitle" 
+    class="text-2xl font-black text-white leading-tight">
+    </h3>
+
+    <p id="mDesc" 
+    class="text-slate-400 text-sm leading-relaxed pt-2">
+    </p>
+
+    <div class="pt-4">
+      <span class="text-xs text-gray-500 block mb-0.5">
+        القيمة
+      </span>
+
+      <span id="mPrice" 
+      class="text-3xl font-black text-transparent bg-clip-text 
+      bg-gradient-to-r from-blue-800 to-slate-400">
+      </span>
+    </div>
+
+  </div>
+
+  <button id="mClose" 
+  class="w-8 h-8 rounded-lg 
+  bg-blue-900/5 
+  hover:bg-blue-900/20 
+  flex items-center justify-center 
+  text-slate-400 hover:text-white 
+  transition text-sm">
+  ✕
+  </button>
+
+</div>
+
+
+<div class="mt-8 flex flex-col sm:flex-row items-center gap-3">
+
+  <button id="mAdd" 
+  class="w-full sm:flex-1 px-6 py-3.5 rounded-xl 
+  bg-blue-900/10 
+  hover:bg-blue-900/20 
+  border border-white/10 
+  text-white 
+  font-bold 
+  transition text-sm">
+  إضافة للسلة
+  </button>
+
+
+  <button id="mInstantBuy" 
+  class="w-full sm:flex-1 px-6 py-3.5 rounded-xl 
+  bg-gradient-to-r from-blue-800 to-slate-400 
+  hover:from-gray-100 hover:to-white
+  text-black 
+  font-black 
+  transition text-sm 
+  shadow-xl shadow-white/20 
+  active:scale-95">
+  شراء فوري
+  </button>
+
+</div>
+
+    </div>
+  </div>
+
+  <script>
+// بيانات المنتجات
+const storeProducts = [
+  {
+    id: 1,
+    title: 'سكن حبحبوه',
+    desc: 'شخصية داخل السيرفر',
+    price: 10,
+    tag: 'شخصية',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/ped.png'
+  },
+  {
+    id: 2,
+    title: 'سكن حميد',
+    desc: 'شخصية داخل السيرفر',
+    price: 10,
+    tag: 'شخصية',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/7med.png'
+  },
+  {
+    id: 3,
+    title: 'سيارة CLS 63',
+    desc: 'سيارة سريعة',
+    price: 12,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/cls.png'
+  },
+  {
+    id: 4,
+    title: 'سيارة تورس',
+    desc: 'سيارة سريعة',
+    price: 7,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/tores.png'
+  },
+  {
+    id: 5,
+    title: 'سيارة G-Class Brabus',
+    desc: 'سيارة فخمة وسريعة',
+    price: 15,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/gclass.png'
+  },
+  {
+    id: 6,
+    title: 'سيارة بورش',
+    desc: 'خدمة سيارات معدلة بشكل احترافي للسيرفر',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/porch.png'
+  },
+  {
+    id: 7,
+    title: 'Sunrise',
+    desc: 'تصميم مميز وفخم داخل السيرفر',
+    price: 9,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/sur.png'
+  },
+  {
+    id: 8,
+    title: 'سيارة BMW M3',
+    desc: 'سيارة رياضية معدلة بجودة عالية',
+    price: 13,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/bmw5.png'
+  },
+  {
+    id: 9,
+    title: 'سيارة تراك هوك',
+    desc: 'سيارة رياضية معدلة بجودة عالية',
+    price: 12,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/hook.png'
+  },
+  {
+    id: 10,
+    title: 'سيارة تشارجر',
+    desc: 'سيارة رياضية معدلة بجودة عالية',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/charger.png'
+  },
+  {
+    id: 11,
+    title: 'سيارة روز رايز',
+    desc: 'سيارة رياضية معدلة بجودة عالية',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/rose.png'
+  },
+  {
+    id: 12,
+    title: 'سيارة بينتلي',
+    desc: 'سيارة فخمة ',
+    price: 15,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/bb.jpg'
+  },
+  {
+    id: 13,
+    title: 'سيارة GMC',
+    desc: 'سيارة فخمة وعالية 4v4',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/gmc.png'
+  },
+  {
+    id: 14,
+    title: 'سيارة كابريس',
+    desc: 'سيارة فخمة وسريعة',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/capres.png'
+  },
+  {
+    id: 15,
+    title: 'دباب سريع',
+    desc: 'دباب فخم وسريع',
+    price: 10,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/dbab.png'
+  },
+  {
+    id: 16,
+    title: 'سيارة روز رايز منصوري',
+    desc: 'سيارة فخم وسريع',
+    price: 16,
+    tag: 'سيارة',
+    cat: 'accounts',
+    popular: true,
+    img: 'img/rose1.png'
+  }
+];
+
+const packageProducts = [
+  {
+    id: 101,
+    title: 'مطعم برقر شوت',
+    desc: 'مطعم',
+    price: 20,
+    tag: 'حزمة',
+    cat: 'packages',
+    popular: true,
+    img: 'img/burger.webp'
+  },
+  {
+    id: 102,
+    title: 'مطعم سنر بنز',
+    desc: 'مطعم',
+    price: 20,
+    tag: 'حزمة',
+    cat: 'packages',
+    popular: true,
+    img: 'img/snr.webp'
+  },
+  {
+    id: 103,
+    title: 'معرض سيارات',
+    desc: 'معرض',
+    price: 20,
+    tag: 'حزمة',
+    cat: 'packages',
+    popular: true,
+    img: 'img/CAR.png'
+  }
+];
+
+let products = [...storeProducts];
+
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const category = document.getElementById('category');
+    const sort = document.getElementById('sort');
+    const resetFilters = document.getElementById('resetFilters');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const productModal = document.getElementById('productModal');
+    const mTitle = document.getElementById('mTitle');
+    const mDesc = document.getElementById('mDesc');
+    const mPrice = document.getElementById('mPrice');
+    const mTag = document.getElementById('mTag');
+    const mAdd = document.getElementById('mAdd');
+    const mClose = document.getElementById('mClose');
+    const mInstantBuy = document.getElementById('mInstantBuy'); // استدعاء زر الشراء الفوري
+
+    let state = { q: '', cat: 'all', sort: 'popular' };
+    let cart = [];
+    let selectedProduct = null;
+
+    function card(p){
+      return `
+        <div class="cyber-card rounded-2xl p-4 flex flex-col justify-between relative group overflow-hidden">
+          <div>
+            <div class="aspect-[16/10] rounded-xl overflow-hidden mb-4 bg-slate-950 relative border border-white/5">
+              <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"/>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-black bg-slate-950/80 backdrop-blur text-slate-200 border border-white/20 tracking-wide">${p.tag}</div>
+            </div>
+            <h3 class="font-bold text-base text-black/95 leading-tight line-clamp-1 group-hover:text-slate-200 transition-colors duration-300">${p.title}</h3>
+            <p class="text-slate-400 text-xs mt-2 leading-relaxed line-clamp-2">${p.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">السعر التقديري</span>
+              <span class="text-lg font-black text-black">${p.price} <span class="text-xs font-normal text-slate-400">$</span></span>
+            </div>
+            <div class="flex gap-1.5">
+              <button data-id="${p.id}" class="btn-view px-3 py-2 rounded-lg text-xs font-bold bg-blue-900/5 hover:bg-blue-900/10 text-slate-300 border border-white/5 transition-all">تفاصيل</button>
+              <button data-id="${p.id}" class="btn-add px-4 py-2 rounded-lg text-xs font-black bg-gray-400 hover:bg-gray-500 text-black transition-all active:scale-95 shadow-lg shadow-gray-500/20">
+إضافة
+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render(){
+      let list = [...products];
+      if(state.q){ const q = state.q.toLowerCase(); list = list.filter(p => (p.title+p.desc+p.tag).toLowerCase().includes(q)); }
+      if(state.cat !== 'all') list = list.filter(p => p.cat === state.cat);
+      if(state.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      else if(state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      else list.sort((a,b)=> (b.popular - a.popular) || a.price - b.price);
+      grid.innerHTML = list.length ? list.map(card).join('') : `<div class="col-span-full py-16 text-center text-slate-500 font-bold text-sm tracking-wide">لا توجد منتجات تطابق بحثك حالياً...</div>`;
+
+      document.querySelectorAll('.btn-view').forEach(btn=>btn.addEventListener('click', e=>{
+        const id = +e.currentTarget.dataset.id;
+        const p = products.find(x=>x.id===id);
+        if(!p) return;
+        selectedProduct=p;
+        mTitle.textContent=p.title;
+        mDesc.textContent=p.desc;
+        mPrice.innerHTML=p.price+' <span class="text-xs font-medium text-slate-500">$</span>';
+        mTag.textContent=p.tag;
+        productModal.classList.remove('hidden'); productModal.classList.add('flex');
+      }));
+      document.querySelectorAll('.btn-add').forEach(btn=>btn.addEventListener('click', e=>{
+        const id = +e.currentTarget.dataset.id; addToCart(id);
+      }));
+    }
+
+    function addToCart(id){
+      const p=products.find(x=>x.id===id); if(!p) return;
+      const exist=cart.find(x=>x.id===id);
+      if(exist) exist.qty+=1; else cart.push({...p,qty:1});
+      updateCart();
+    }
+
+    function updateCart(){
+      cartCount.textContent=cart.reduce((s,i)=>s+i.qty,0);
+      const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+      cartTotal.textContent=total.toFixed(2)+' $';
+      cartItems.innerHTML=cart.length ? cart.map(item=>
+        `<div class="p-4 rounded-xl bg-slate-900 border border-white/5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-sm text-black/90">${item.title}</div>
+            <div class="text-xs text-slate-200 mt-1 font-bold">${item.price} $ × ${item.qty}</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button class="w-6 h-6 flex items-center justify-center rounded bg-blue-900/5 hover:bg-blue-900/10 text-xs font-bold" onclick="changeQty(${item.id},-1)">-</button>
+            <button class="w-6 h-6 flex items-center justify-center rounded bg-blue-900/5 hover:bg-blue-900/10 text-xs font-bold" onclick="changeQty(${item.id},1)">+</button>
+            <button class="px-2.5 py-1 rounded bg-rose-500/10 hover:bg-rose-500 text-[11px] font-bold text-rose-400 hover:text-black transition ml-1" onclick="removeFromCart(${item.id})">حذف</button>
+          </div>
+        </div>`).join('') : `<div class="text-center py-12 text-slate-600 text-xs font-bold tracking-wide">لم تقم بإضافة أي خدمة بعد.</div>`;
+    }
+
+    window.changeQty=function(id,delta){ const it=cart.find(x=>x.id===id); if(!it) return; it.qty+=delta; if(it.qty<=0) cart=cart.filter(x=>x.id!==id); updateCart(); }
+    window.removeFromCart=function(id){ cart=cart.filter(x=>x.id!==id); updateCart(); }
+
+    search.addEventListener('input', e=>{ state.q=e.target.value.trim(); render(); });
+    category.addEventListener('change', e=>{ state.cat=e.target.value; render(); });
+    sort.addEventListener('change', e=>{ state.sort=e.target.value; render(); });
+    resetFilters.addEventListener('click', ()=>{ state={q:'',cat:'all',sort:'popular'}; search.value=''; category.value='all'; sort.value='popular'; render(); });
+    cartBtn.addEventListener('click', ()=>{ cartDrawer.style.transform='translateX(0)'; });
+    closeCart.addEventListener('click', ()=>{ cartDrawer.style.transform='translateX(-100%)'; });
+    mClose.addEventListener('click', ()=>{ productModal.classList.add('hidden'); productModal.classList.remove('flex'); });
+    productModal.addEventListener('click',(e)=>{ if(e.target===productModal){ mClose.click(); } });
+    mAdd.addEventListener('click', ()=>{ if(selectedProduct){ addToCart(selectedProduct.id); mClose.click(); } });
+    
+    // ربط زر الشراء الفوري بفتح رابط روم الديسكورد مباشرة
+    mInstantBuy.addEventListener('click', () => {
+      window.open('https://discord.com/channels/1434939257310548130/1434940442553749635', '_blank');
+    });
+
+    render();
+
+    document.getElementById("storeTab").addEventListener("click", () => {
+  products = [...storeProducts];
+  render();
+});
+
+document.getElementById("packagesTab").addEventListener("click", () => {
+  products = [...packageProducts];
+  render();
+});
+
+    const discordInput = document.getElementById('discordId');
+
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1535616028065927179/waqiU4cTKFCBs8qt3STAdwgsoxeYErotvuJQ63mklkWiV1-7xRZoxixGV9DNCtKKMo7x";
+
+// إنشاء كود تسليم خاص لكل طلب
+function generateDeliveryCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = 'RL-';
+
+  for (let i = 0; i < 6; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+
+  return code;
+}
+
+document.getElementById('checkoutBtn').addEventListener('click', async () => {
+
+  const rawId = (discordInput.value || "").trim();
+
+  if (!cart.length) {
+    showToastError("السلة فارغة!");
+    return;
+  }
+
+  // تنظيف Discord ID
+  const cleanId = rawId.replace(/\D/g, '');
+
+  // التحقق من Discord ID
+  if (cleanId.length < 17 || cleanId.length > 20) {
+    showToastError("Discord ID غير صحيح! لازم يكون 17 إلى 20 رقم");
+    return;
+  }
+
+  // إنشاء كود تسليم خاص لهذا الطلب
+  const deliveryCode = generateDeliveryCode();
+
+  const orderText = cart.map(i =>
+    `• ${i.title} ×${i.qty} = ${i.price * i.qty}$`
+  ).join('\n');
+
+  const total = cart.reduce(
+    (s, i) => s + i.price * i.qty,
+    0
+  );
+
+  const payload = {
+    content: `🛒 **طلب جديد من المتجر** <@${cleanId}>`,
+
+    embeds: [{
+      title: "📦 تفاصيل الطلب",
+      color: 0x1e40af,
+
+      fields: [
+        {
+          name: "🎫 كود التسليم",
+          value: `\`${deliveryCode}\``,
+          inline: false
+        },
+
+        {
+          name: "👤 Discord ID",
+          value: cleanId,
+          inline: false
+        },
+
+        {
+          name: "🛒 الطلب",
+          value: orderText || "لا يوجد",
+          inline: false
+        },
+
+        {
+          name: "💰 الإجمالي",
+          value: total + " $",
+          inline: true
+        }
+      ],
+
+      footer: {
+        text: "REDLINE S2 CFW STORE"
+      },
+
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  try {
+
+    const response = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error("Webhook Error");
+    }
+
+    // تفريغ السلة
+    cart = [];
+    updateCart();
+
+    // إظهار رسالة النجاح مع كود التسليم
+   showDeliveryCode(deliveryCode);
+
+  } catch (error) {
+
+    console.error("Order Error:", error);
+
+    showToastError(
+      "حدث خطأ أثناء إرسال الطلب، حاول مرة أخرى!"
+    );
+  }
+});
+
+function showDeliveryCode(deliveryCode) {
+
+  const old = document.getElementById("deliveryCodePopup");
+
+  if (old) {
+    old.remove();
+  }
+
+  const popup = document.createElement("div");
+
+  popup.id = "deliveryCodePopup";
+
+  popup.className = "delivery-code-overlay";
+
+  popup.innerHTML = `
+    <div class="delivery-code-box">
+
+      <div class="delivery-icon">
+        ✓
+      </div>
+
+      <div class="delivery-title">
+        تم إرسال طلبك بنجاح
+      </div>
+
+      <div class="delivery-subtitle">
+        تم استلام طلبك وسيتم معالجته قريباً 🚀
+      </div>
+
+      <div class="delivery-code-label">
+        كود التسليم الخاص بك
+      </div>
+
+      <div class="delivery-code-value">
+        ${deliveryCode}
+      </div>
+
+      <button class="delivery-close" id="closeDeliveryCode">
+        فهمت، إغلاق
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(popup);
+
+  document
+    .getElementById("closeDeliveryCode")
+    .addEventListener("click", () => {
+      popup.style.opacity = "0";
+
+      setTimeout(() => {
+        popup.remove();
+      }, 250);
+    });
+
+  // الإغلاق عند الضغط خارج المربع
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.remove();
+    }
+  });
+}
+
+function showToast() {
+  const toast = document.getElementById("toast");
+
+  toast.innerHTML = `
+    <div class="px-6 py-4 rounded-2xl bg-slate-900/90 border border-white/20/40 shadow-2xl shadow-white/10/30 backdrop-blur-xl flex items-center gap-3">
+
+      <div class="w-11 h-11 rounded-full bg-blue-900/10 flex items-center justify-center text-slate-200 text-2xl shadow-lg shadow-white/10/20">
+        ✔
+      </div>
+
+      <div class="text-center">
+        <div class="font-black text-black text-sm">
+          تم إرسال الطلب بنجاح
+        </div>
+        <div class="text-xs text-slate-400">
+          تم استلام طلبك وسيتم معالجته قريباً 🚀
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  toast.classList.remove("hidden");
+
+  toast.style.animation = "none";
+  toast.offsetHeight;
+  toast.style.animation = "fadeInDown 0.4s ease";
+
+  setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3000);
+}
+  </script>
+
+  <footer class="border-t border-white/5 bg-slate-950 p-8 mt-32 text-center relative z-10">
+    <p class="mb-4 font-black text-sm tracking-widest text-slate-600 uppercase">REDLINE CITY CFW <span class="text-slate-200">[STORE]</span></p>
+    <div class="flex justify-center">
+      <a href="https://discord.gg/rdc2" target="_blank" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-blue-900/10 text-slate-400 hover:text-slate-200 border border-white/5 hover:border-white/20 font-bold text-xs tracking-wider transition-all duration-300">
+        💬 مركز الدعم الفني والشكاوى عبر الديسكورد
+      </a>
+    </div>
+  </footer>
+
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 hidden z-50">
+  <div class="px-6 py-4 rounded-2xl bg-slate-900/90 border border-white/20/40 shadow-2xl shadow-white/10/30 backdrop-blur-xl flex items-center gap-3 animate-bounce">
+    
+    <div class="w-11 h-11 rounded-full bg-blue-900/10 flex items-center justify-center text-slate-200 text-2xl shadow-lg shadow-white/10/20">
+      ✔
+    </div>
+
+    <div class="text-center">
+      <div class="font-black text-black text-sm">تم إرسال الطلب بنجاح</div>
+      <div class="text-xs text-slate-400">تم استلام طلبك وسيتم معالجته قريباً 🚀</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
